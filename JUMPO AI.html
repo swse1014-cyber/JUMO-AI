@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>디지털 칵테일 디스펜서 | 황금비율 칵테일을 집에서</title>
+  <meta name="description" content="대용량 재료·전문 기술 없이도, 내 취향과 기분에 맞춰 칵테일을 추천하고 자동으로 제조하는 디지털 칵테일 디스펜서." />
+  <style>
+    :root{
+      --bg:#0b0c10;
+      --card:#12141b;
+      --text:#e9eef5;
+      --muted:#b6c0cf;
+      --line:#23283a;
+      --accent:#7c5cff;
+      --accent2:#22c55e;
+      --danger:#ff4d6d;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+      --max: 1100px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans KR", Arial, sans-serif;
+      background: radial-gradient(1200px 700px at 15% 10%, rgba(124,92,255,.22), transparent 60%),
+                  radial-gradient(900px 500px at 85% 25%, rgba(34,197,94,.14), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.55;
+    }
+    a{color:inherit; text-decoration:none}
+    .container{max-width:var(--max); margin:0 auto; padding:0 20px}
+    .nav{
+      position:sticky; top:0; z-index:20;
+      backdrop-filter: blur(10px);
+      background: rgba(11,12,16,.72);
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .nav-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.2px;
+    }
+    .logo{
+      width:34px; height:34px; border-radius:12px;
+      background: linear-gradient(135deg, var(--accent), rgba(124,92,255,.35));
+      box-shadow: 0 0 0 1px rgba(255,255,255,.10) inset;
+    }
+    .nav-links{display:flex; gap:18px; align-items:center; color:var(--muted); font-weight:600}
+    .nav-links a{padding:8px 10px; border-radius:12px}
+    .nav-links a:hover{background:rgba(255,255,255,.06); color:var(--text)}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:8px;
+      padding:12px 16px;
+      border-radius:14px;
+      font-weight:800;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      box-shadow: 0 1px 0 rgba(255,255,255,.05) inset;
+      cursor:pointer;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+      white-space:nowrap;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.18);}
+    .btn.primary{
+      background: linear-gradient(135deg, var(--accent), rgba(124,92,255,.65));
+      border-color: rgba(124,92,255,.55);
+    }
+    .btn.primary:hover{border-color: rgba(124,92,255,.85)}
+    .btn.secondary{
+      background: rgba(34,197,94,.12);
+      border-color: rgba(34,197,94,.35);
+      color: #ddffe9;
+    }
+    .btn.secondary:hover{border-color: rgba(34,197,94,.6)}
+    .badge{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:7px 10px; border-radius:999px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.10);
+      color: var(--muted);
+      font-weight:700;
+      font-size:13px;
+    }
+    .hero{
+      padding:70px 0 38px;
+    }
+    .hero-grid{
+      display:grid; grid-template-columns: 1.2fr .8fr; gap:26px; align-items:stretch;
+    }
+    .headline{
+      font-size:46px; line-height:1.08; letter-spacing:-.6px; margin:14px 0 12px;
+    }
+    .subhead{
+      font-size:18px; color:var(--muted); margin:0 0 22px;
+    }
+    .cta-row{display:flex; gap:12px; flex-wrap:wrap; margin:18px 0 10px}
+    .mini{
+      color: var(--muted);
+      font-size:13px;
+      display:flex; gap:14px; flex-wrap:wrap;
+      margin-top:12px;
+    }
+    .mini span{display:inline-flex; align-items:center; gap:8px}
+    .dot{
+      width:8px; height:8px; border-radius:99px; background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(124,92,255,.20);
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .hero-card{
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      min-height: 280px;
+    }
+    .device{
+      position:relative;
+      height:220px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.08);
+      background:
+        radial-gradient(260px 180px at 25% 30%, rgba(124,92,255,.20), transparent 60%),
+        radial-gradient(220px 160px at 75% 35%, rgba(34,197,94,.14), transparent 60%),
+        rgba(0,0,0,.25);
+      overflow:hidden;
+    }
+    .device:before{
+      content:"";
+      position:absolute; inset:-40px -60px auto auto;
+      width:220px; height:220px; border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.22), transparent 55%);
+      transform: rotate(12deg);
+    }
+    .ports{
+      position:absolute; left:18px; right:18px; bottom:18px;
+      display:grid; grid-template-columns: repeat(5, 1fr); gap:10px;
+    }
+    .port{
+      height:36px; border-radius: 12px;
+      background: rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.10);
+      display:flex; align-items:center; justify-content:center;
+      font-weight:900; color: rgba(233,238,245,.9);
+      font-size:13px;
+    }
+    .panel{
+      margin-top:14px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+    }
+    .pill{
+      padding:10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      color: var(--muted);
+      font-weight:700;
+      font-size:13px;
+    }
+    section{padding:42px 0}
+    .section-title{
+      font-size:26px;
+      margin:0 0 10px;
+      letter-spacing:-.3px;
+    }
+    .section-desc{
+      margin:0 0 22px;
+      color: var(--muted);
+      max-width: 760px;
+    }
+    .grid-3{display:grid; grid-template-columns: repeat(3, 1fr); gap:14px}
+    .grid-2{display:grid; grid-template-columns: repeat(2, 1fr); gap:14px}
+    .item{
+      padding:18px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(18,20,27,.55);
+    }
+    .kicker{color: var(--muted); font-weight:800; font-size:13px; letter-spacing:.2px}
+    .item h3{margin:10px 0 6px; font-size:18px}
+    .item p{margin:0; color: var(--muted)}
+    .list{margin:0; padding-left:18px; color: var(--muted)}
+    .list li{margin:8px 0}
+    .split{
+      display:grid; grid-template-columns: 1fr 1fr; gap:14px;
+    }
+    .value-box{
+      padding:18px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.10);
+      background: linear-gradient(180deg, rgba(124,92,255,.10), rgba(18,20,27,.45));
+    }
+    .value-box.green{
+      background: linear-gradient(180deg, rgba(34,197,94,.10), rgba(18,20,27,.45));
+    }
+    .value-box h3{margin:0 0 10px}
+    .quote{
+      padding:22px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      font-size:18px;
+    }
+    .pitch{
+      padding:22px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.28);
+      color: var(--text);
+    }
+    .final{
+      padding:56px 0 70px;
+    }
+    .final-card{
+      padding:26px;
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+    }
+    .footer{
+      padding:20px 0 34px;
+      color: rgba(182,192,207,.8);
+      border-top:1px solid rgba(255,255,255,.06);
+      font-size:13px;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero-grid{grid-template-columns: 1fr; }
+      .headline{font-size:38px}
+      .grid-3{grid-template-columns: 1fr}
+      .grid-2{grid-template-columns: 1fr}
+      .split{grid-template-columns: 1fr}
+      .nav-links{display:none}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Top Nav -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>MixMate <span style="color:var(--muted); font-weight:700;">| 디지털 칵테일 디스펜서</span></div>
+      </div>
+      <nav class="nav-links" aria-label="주요 섹션">
+        <a href="#problem">문제</a>
+        <a href="#customer">고객</a>
+        <a href="#solution">솔루션</a>
+        <a href="#features">기능</a>
+        <a href="#business">비즈니스</a>
+        <a href="#vision">비전</a>
+        <a href="#pitch">피치</a>
+      </nav>
+      <a class="btn primary" href="#cta">데모 요청</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge"><span class="dot" aria-hidden="true"></span> 초개인화 시대, 내 취향에 딱 맞는 한 잔</span>
+          <h1 class="headline">칵테일이 땡기는데, 만들기는 번거롭고 재료는 남는다.</h1>
+          <p class="subhead">
+            MixMate는 <strong>입맛과 기분</strong>에 맞는 레시피를 추천하고,
+            버튼 한 번으로 <strong>황금 비율</strong>의 칵테일을 자동으로 제조합니다.
+            대용량 재료, 전문 기술 없이도 오늘의 한 잔을 “완성”하세요.
+          </p>
+
+          <div class="cta-row">
+            <a class="btn primary" href="#cta">데모 요청하기</a>
+            <a class="btn secondary" href="#cta">사전 신청하기</a>
+          </div>
+
+          <div class="mini">
+            <span>✅ 1인 가구/혼술족</span>
+            <span>✅ 1인 칵테일바 운영</span>
+            <span>✅ 레시피 자동화</span>
+            <span>✅ 취향 학습</span>
+          </div>
+        </div>
+
+        <div class="card hero-card" aria-label="제품 미리보기">
+          <div>
+            <div class="kicker">제품 컨셉 미리보기</div>
+            <div style="font-weight:900; font-size:18px; margin:6px 0 12px;">
+              1~5 하우징 + 밸브 제어로<br/>정량 디스펜싱 & 레시피 믹싱
+            </div>
+            <div class="device" role="img" aria-label="디스펜서 콘셉트 이미지(그래픽)">
+              <div class="ports">
+                <div class="port">1</div>
+                <div class="port">2</div>
+                <div class="port">3</div>
+                <div class="port">4</div>
+                <div class="port">5</div>
+              </div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="pill">기본 상태: NC(항상 닫힘)</div>
+            <div class="pill">추천 → 제조 → 기록</div>
+            <div class="pill">정량: 시간/유량 기반</div>
+            <div class="pill">Wi-Fi 원격 제어</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem -->
+    <section id="problem">
+      <div class="container">
+        <h2 class="section-title">Problem | “한 잔”을 위해 너무 많은 걸 준비해야 합니다</h2>
+        <p class="section-desc">
+          칵테일은 즐겁지만, 현실에서는 <strong>재료·기술·시간</strong>의 장벽이 큽니다.
+          특히 1인 가구와 혼술족에게는 “만들어 먹는 즐거움”보다 “남는 재료”가 더 큰 스트레스가 되곤 합니다.
+        </p>
+
+        <div class="grid-3">
+          <div class="item">
+            <div class="kicker">Who</div>
+            <h3>만들고 싶지만, 잘 못 만들어요</h3>
+            <p>레시피 이해, 계량, 쉐이킹 등 기본 난이도가 높아 시작이 어렵습니다.</p>
+          </div>
+          <div class="item">
+            <div class="kicker">When</div>
+            <h3>초개인화 시대, 취향은 더 세분화되죠</h3>
+            <p>오늘의 기분·취향에 맞춘 한 잔을 찾지만, 선택지는 제한적입니다.</p>
+          </div>
+          <div class="item">
+            <div class="kicker">What</div>
+            <h3>재료는 대용량, 결국 남습니다</h3>
+            <p>소량 구매가 어렵고, 여러 병을 사면 비용과 보관 부담이 커집니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer -->
+    <section id="customer">
+      <div class="container">
+        <h2 class="section-title">Customer | 이런 분들을 위한 서비스입니다</h2>
+        <p class="section-desc">WORKSHEET의 페르소나와 니즈를 바탕으로, 가장 핵심 타겟을 명확히 정의합니다.</p>
+
+        <div class="grid-2">
+          <div class="item">
+            <div class="kicker">Persona</div>
+            <h3>1인 칵테일바 사장님 · 혼술을 즐기는 1인 가구</h3>
+            <ul class="list">
+              <li>운영 효율을 높이고 싶은 소규모 바/매장</li>
+              <li>집에서 편하게 즐기는 혼술족</li>
+              <li>새로운 맛을 부담 없이 시도하고 싶은 사람</li>
+            </ul>
+          </div>
+          <div class="item">
+            <div class="kicker">Needs</div>
+            <h3>기술 없이도, 소량 재료로도 “맛있는” 한 잔</h3>
+            <ul class="list">
+              <li>레시피를 몰라도 실패 없는 맛</li>
+              <li>재료 낭비 없이 간편하게</li>
+              <li>내 취향에 맞춘 추천</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Solution -->
+    <section id="solution">
+      <div class="container">
+        <h2 class="section-title">Solution | 취향을 이해하고, 자동으로 제조합니다</h2>
+        <p class="section-desc">
+          MixMate는 사용자 데이터(선호·기분·피드백)를 바탕으로 레시피를 추천하고,
+          디지털 디스펜싱으로 <strong>황금 비율</strong>을 자동으로 재현합니다.
+        </p>
+
+        <div class="split">
+          <div class="item">
+            <div class="kicker">Key Feature</div>
+            <h3>입맛·기분 기반 추천 + 자동 제조</h3>
+            <p>
+              “달달하게”, “상큼하게”, “도수는 낮게”처럼 간단한 선택만 하면
+              그날의 취향에 맞춰 레시피를 제안하고 자동으로 완성합니다.
+            </p>
+          </div>
+          <div class="item">
+            <div class="kicker">After</div>
+            <h3>혼자서도 바 수준의 칵테일을 즐기는 일상</h3>
+            <p>
+              계량 실패, 재료 낭비, 번거로운 준비 없이
+              누구나 일정한 품질의 칵테일을 편하게 즐길 수 있습니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Features -->
+    <section id="features">
+      <div class="container">
+        <h2 class="section-title">Key Features | 핵심 기능</h2>
+        <p class="section-desc">복잡한 기술은 안으로, 경험은 간단하게. 사용자는 “선택”만 하면 됩니다.</p>
+
+        <div class="grid-3">
+          <div class="item">
+            <h3>취향·기분 기반 추천</h3>
+            <p>오늘의 컨디션과 선호를 반영해 레시피를 제안합니다.</p>
+          </div>
+          <div class="item">
+            <h3>정량 디스펜싱</h3>
+            <p>시간 기반 또는 유량 기반으로 필요한 만큼만 정확히.</p>
+          </div>
+          <div class="item">
+            <h3>레시피 자동화</h3>
+            <p>1~5 하우징 조합으로 다양한 칵테일을 자동으로 제조합니다.</p>
+          </div>
+          <div class="item">
+            <h3>취향 지속 학습</h3>
+            <p>선택/피드백이 쌓일수록 추천이 더 “나답게” 바뀝니다.</p>
+          </div>
+          <div class="item">
+            <h3>원격 제어 & 기록</h3>
+            <p>Wi-Fi로 관리하고, 어떤 레시피가 인기인지 데이터로 남깁니다.</p>
+          </div>
+          <div class="item">
+            <h3>안전한 Fail-Safe</h3>
+            <p>기본은 항상 닫힘(NC). 오류 시 즉시 차단을 우선합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Business Value -->
+    <section id="business">
+      <div class="container">
+        <h2 class="section-title">Business Value | 고객 가치와 사업 가치를 동시에</h2>
+        <p class="section-desc">
+          MixMate는 단순 기기가 아니라 “경험의 표준화”와 “데이터 기반 확장”을 만드는 플랫폼입니다.
+        </p>
+
+        <div class="grid-2">
+          <div class="value-box">
+            <div class="kicker">고객 관점 가치</div>
+            <h3>누구나 실패 없이, 원하는 맛을 간편하게</h3>
+            <ul class="list">
+              <li>대용량 재료 부담 감소, 낭비 최소화</li>
+              <li>일관된 맛으로 만족도 상승</li>
+              <li>혼술/홈바의 진입장벽 하락</li>
+            </ul>
+          </div>
+          <div class="value-box green">
+            <div class="kicker">운영/사업 관점 가치</div>
+            <h3>기기 판매 + 광고/제휴로 확장 가능한 수익 구조</h3>
+            <ul class="list">
+              <li><strong>Revenue:</strong> 디지털 칵테일 제조 기기 판매</li>
+              <li><strong>Revenue:</strong> 기기 내 광고 및 브랜드 제휴 수익</li>
+              <li><strong>Uniqueness:</strong> 취향 학습으로 개인화 경험 강화</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vision -->
+    <section id="vision">
+      <div class="container">
+        <h2 class="section-title">Vision & Impact | ‘한 잔’이 문화가 되는 순간</h2>
+        <p class="section-desc">
+          MixMate는 집·매장·이벤트 어디서든, “좋아하는 맛을 정확히” 경험할 수 있도록 합니다.
+          더 많은 사람이 부담 없이 칵테일 문화를 즐기는 환경을 만듭니다.
+        </p>
+
+        <div class="quote">
+          “우리는 술을 좋아하는 모든 사람이<br/>
+          <strong>제일 맛있는 황금 비율의 칵테일</strong>을<br/>
+          <strong>언제 어디서나</strong> 경험할 수 있는 세상을 만든다.”
+        </div>
+
+        <div style="height:14px"></div>
+
+        <div class="grid-3">
+          <div class="item">
+            <div class="kicker">문화</div>
+            <h3>홈바의 대중화</h3>
+            <p>누구나 쉽게 시작하고 즐길 수 있는 혼술 경험을 확장합니다.</p>
+          </div>
+          <div class="item">
+            <div class="kicker">경험</div>
+            <h3>취향 중심 소비</h3>
+            <p>개인화 추천으로 “나에게 맞는 맛”을 빠르게 찾습니다.</p>
+          </div>
+          <div class="item">
+            <div class="kicker">확장</div>
+            <h3>데이터 기반 플랫폼</h3>
+            <p>레시피/브랜드/제휴가 연결되는 생태계를 구축합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Elevator Pitch -->
+    <section id="pitch">
+      <div class="container">
+        <h2 class="section-title">Elevator Pitch | 1분 피치</h2>
+        <p class="section-desc">투자자와 고객 모두가 “왜 지금 필요한지” 바로 이해할 수 있게 구성했습니다.</p>
+
+        <div class="pitch">
+          <p style="margin:0 0 10px; font-weight:900; font-size:16px;">안녕하세요, MixMate 팀입니다.</p>
+          <p style="margin:0 0 10px; color:var(--muted);">
+            칵테일을 좋아하지만 집에서 만들려면 재료를 대용량으로 사야 하고, 레시피가 어렵고,
+            결국 남은 병들이 부담이 됩니다. 초개인화 시대에 취향은 더 세분화되는데,
+            “내 기분에 딱 맞는 한 잔”을 간편하게 만들 방법은 여전히 부족합니다.
+          </p>
+          <p style="margin:0 0 10px; color:var(--muted);">
+            MixMate는 사용자의 입맛과 기분을 바탕으로 칵테일을 추천하고,
+            디지털 디스펜싱으로 황금 비율을 자동으로 제조합니다.
+            혼자서도 바 수준의 맛을 편리하게 즐길 수 있게 만들죠.
+          </p>
+          <p style="margin:0; color:var(--muted);">
+            우리는 기기 판매에 더해, 기기 내 광고·브랜드 제휴로 수익을 확장합니다.
+            그리고 사용자의 취향이 쌓일수록 추천은 더 정교해져 플랫폼 경쟁력이 강화됩니다.
+            MixMate와 함께, 누구나 언제 어디서나 최고의 한 잔을 경험하는 세상을 만들고자 합니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section id="cta" class="final">
+      <div class="container">
+        <div class="card final-card">
+          <div style="min-width:260px; max-width:700px;">
+            <div class="kicker">지금 경험해보세요</div>
+            <h2 class="section-title" style="margin-top:8px;">당신의 취향이 쌓일수록, 한 잔은 더 완벽해집니다.</h2>
+            <p class="section-desc" style="margin:0;">
+              데모 요청 또는 사전 신청을 남겨주시면, 제품 출시/파일럿 일정과 함께 빠르게 안내드리겠습니다.
+            </p>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <a class="btn primary" href="#form">데모 요청</a>
+            <a class="btn secondary" href="#form">사전 신청</a>
+          </div>
+        </div>
+
+        <div style="height:16px"></div>
+
+        <!-- Simple Form (no backend) -->
+        <div id="form" class="item">
+          <div class="kicker">문의/신청</div>
+          <h3 style="margin:10px 0 12px;">연락처를 남겨주세요</h3>
+
+          <form onsubmit="event.preventDefault(); alert('제출 완료! (데모용 폼입니다)');">
+            <div class="grid-2" style="gap:12px;">
+              <label style="display:block;">
+                <div style="font-weight:800; margin-bottom:6px; color:var(--muted);">이름/회사</div>
+                <input required type="text" placeholder="예: 홍길동 / OO카페"
+                  style="width:100%; padding:12px 14px; border-radius:14px; border:1px solid rgba(255,255,255,.12);
+                         background: rgba(0,0,0,.25); color: var(--text); outline:none;">
+              </label>
+              <label style="display:block;">
+                <div style="font-weight:800; margin-bottom:6px; color:var(--muted);">이메일</div>
+                <input required type="email" placeholder="예: hello@company.com"
+                  style="width:100%; padding:12px 14px; border-radius:14px; border:1px solid rgba(255,255,255,.12);
+                         background: rgba(0,0,0,.25); color: var(--text); outline:none;">
+              </label>
+            </div>
+
+            <div style="height:12px"></div>
+
+            <label style="display:block;">
+              <div style="font-weight:800; margin-bottom:6px; color:var(--muted);">관심 유형</div>
+              <select
+                style="width:100%; padding:12px 14px; border-radius:14px; border:1px solid rgba(255,255,255,.12);
+                       background: rgba(0,0,0,.25); color: var(--text); outline:none;">
+                <option>데모 요청</option>
+                <option>사전 신청</option>
+                <option>매장 도입 상담</option>
+                <option>브랜드/제휴 문의</option>
+              </select>
+            </label>
+
+            <div style="height:12px"></div>
+
+            <label style="display:block;">
+              <div style="font-weight:800; margin-bottom:6px; color:var(--muted);">메시지(선택)</div>
+              <textarea rows="4" placeholder="예: 파일럿 도입 가능 일정, 예상 설치 수량 등"
+                style="width:100%; padding:12px 14px; border-radius:14px; border:1px solid rgba(255,255,255,.12);
+                       background: rgba(0,0,0,.25); color: var(--text); outline:none; resize:vertical;"></textarea>
+            </label>
+
+            <div style="height:14px"></div>
+
+            <button class="btn primary" type="submit">제출하고 안내받기</button>
+            <span style="margin-left:10px; color:var(--muted); font-size:13px;">
+              * 본 페이지의 폼은 데모용입니다(백엔드 연동 필요).
+            </span>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container" style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+        <div>© MixMate. All rights reserved.</div>
+        <div style="color:rgba(182,192,207,.75);">
+          문의: hello@mixmate.example · 파일럿/제휴/투자 문의 환영
+        </div>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
